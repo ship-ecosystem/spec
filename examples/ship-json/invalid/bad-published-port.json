@@ -1,0 +1,3 @@
+{
+    "portPublishing": { "development": ["postgres:65536"], "production": [] }
+}

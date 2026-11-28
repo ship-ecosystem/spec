@@ -1,0 +1,9 @@
+{
+    "php": "8.5",
+    "services": { "database": "postgres" },
+    "serviceNames": { "postgres": "project-db" },
+    "portPublishing": {
+        "development": ["webserver:80", "project-db:5432"],
+        "production": []
+    }
+}
