@@ -1,6 +1,7 @@
 {
   "name": "js-demo",
   "framework": "generic",
+  "javascriptRuntime": "node",
   "node": "24",
   "packageManager": "npm",
   "packageManagerVersion": "12.2.2",
