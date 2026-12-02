@@ -4,8 +4,9 @@
 
 This repository defines the shared Ship contracts. Producers
 ([PHP Ship](https://github.com/ship-ecosystem/php-ship),
-[JavaScript Ship](https://github.com/ship-ecosystem/js-ship), and
-[Python Ship](https://github.com/ship-ecosystem/python-ship)) implement them.
+[JavaScript Ship](https://github.com/ship-ecosystem/js-ship),
+[Python Ship](https://github.com/ship-ecosystem/python-ship), and
+[Ruby Ship](https://github.com/ship-ecosystem/ruby-ship)) implement them.
 Deployment tools and editors consume them.
 
 | Contract | Document | Schema | Status |

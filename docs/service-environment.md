@@ -1,7 +1,7 @@
 # Shared service environment
 
 The [connection variable catalog](../contracts/service-environment.json) lists
-the names that PHP, Python and JavaScript producers set in the application
+the names that PHP, Python, JavaScript, and Ruby producers set in the application
 environment when a shared service is selected. The service name in the catalog
 is the provider key in `ship.json`. PHP's `dusk` integration supplies the
 `selenium` connection.
