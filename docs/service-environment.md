@@ -17,6 +17,11 @@ Applications that build connection URLs from the individual settings must
 encode their credentials using the client library. Administrative credentials
 used to provision a database are private to the database container.
 
+ClickHouse supplies `CLICKHOUSE_HTTP_URL` for HTTP clients and
+`CLICKHOUSE_HOST` with `CLICKHOUSE_PORT` for native clients. The HTTP URL uses
+the container's HTTP port and carries no credentials. Pass `CLICKHOUSE_DB`,
+`CLICKHOUSE_USER`, and `CLICKHOUSE_PASSWORD` separately to the client.
+
 Browser endpoints apply in development where those services are available.
 `PLAYWRIGHT_BASE_URL` points to the application from the browser network.
 `PW_TEST_CONNECT_WS_ENDPOINT` and `SELENIUM_REMOTE_URL` point to the browsers
