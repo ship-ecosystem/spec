@@ -7,7 +7,9 @@ This repository defines the shared Ship contracts. Producers
 [JavaScript Ship](https://github.com/ship-ecosystem/js-ship),
 [Python Ship](https://github.com/ship-ecosystem/python-ship), and
 [Ruby Ship](https://github.com/ship-ecosystem/ruby-ship)) implement them.
-Deployment tools and editors consume them.
+[Ship Stack](https://github.com/ship-ecosystem/stack-ship) uses the shared schemas and
+connection settings for its infrastructure releases. Deployment tools and editors
+consume the contracts.
 
 | Contract | Document | Schema | Status |
 |---|---|---|---|
@@ -18,6 +20,22 @@ Deployment tools and editors consume them.
 The release contract is a draft until a release has been deployed end to end
 by a deployment tool on a real project. Until then it can still be corrected;
 afterwards it only grows (see its rules).
+
+## Checking project configuration
+
+Use `tools/check-ship-json.mjs` to validate a project's `ship.json`. The shared
+schema defines the common vocabulary. Each producer can apply additional checks
+for its framework, runtime, and services.
+
+- Use `portPublishing.development` and `portPublishing.production` to select
+  host ports. Empty lists publish no ports in that environment. Without the
+  setting, producers use their development defaults and leave production ports
+  internal.
+- Python Ship's optional `appVolumes` maps volume names to distinct,
+  non-overlapping paths under `/app`. In a release, the mounts are in the
+  Compose file and their volume names appear in `services.*.volumes`.
+
+[Explicit port selection example](examples/ship-json/valid/php-port-publishing.json) · [Python app volume example](examples/ship-json/valid/python-app-volumes.json)
 
 ## Checking a release
 
