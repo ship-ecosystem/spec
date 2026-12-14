@@ -17,7 +17,6 @@
     "externalNetwork": ["proxy", "monitoring"],
     "extensions": [],
     "phpExtensions": ["gd"],
-    "publishPorts": false,
     "hostUser": true,
     "deployCommands": ["php artisan migrate --force"],
     "processes": {

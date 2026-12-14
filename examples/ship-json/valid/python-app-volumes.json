@@ -1,0 +1,6 @@
+{
+  "app": "main:app",
+  "appVolumes": {
+    "browser_profiles": "/app/storage/browser-profiles"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "app": "main:app",
+  "appVolumes": {
+    "storage": "/app/data",
+    "profiles": "/app/data/profiles"
+  }
+}

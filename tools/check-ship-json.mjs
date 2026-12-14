@@ -6,7 +6,7 @@
 // Every problem is reported; the exit code is 1 when there is any.
 
 import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 
@@ -23,7 +23,23 @@ export function checkShipJson(path) {
     return [`${path} isn't valid JSON: ${error.message}`];
   }
 
-  return validate(config) ? [] : validate.errors.map((e) => `schema: ${e.instancePath || '(root)'} ${e.message}`);
+  if (!validate(config)) {
+    return validate.errors.map((e) => `schema: ${e.instancePath || '(root)'} ${e.message}`);
+  }
+
+  const mountPaths = Object.values(config.appVolumes ?? {});
+  const targets = new Set(mountPaths);
+  const overlaps = mountPaths.some((target) => {
+    for (let parent = posix.dirname(target); parent !== '/app'; parent = posix.dirname(parent)) {
+      if (targets.has(parent)) return true;
+    }
+    return false;
+  });
+  if (targets.size !== mountPaths.length || overlaps) {
+    return ['appVolumes mount paths must be unique and cannot overlap'];
+  }
+
+  return [];
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
